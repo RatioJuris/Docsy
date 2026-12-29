@@ -82,10 +82,7 @@ export default function AboutScreen() {
             { backgroundColor: palette.card, borderColor: palette.separator },
           ]}
         >
-          <HallmarkLogo size={204} background={palette.card} />
-          <Text style={[styles.logoCaption, { color: palette.textSecondary }]}>
-            Developer hallmark · Ratio Juris
-          </Text>
+          <HallmarkLogo size={212} background={palette.card} />
         </View>
 
         <View style={styles.identity}>
@@ -169,15 +166,9 @@ export default function AboutScreen() {
         <View
           style={[styles.card, { backgroundColor: palette.card, borderColor: palette.separator }]}
         >
-          <Text style={[styles.rowLabel, { color: palette.textSecondary }]}>Name</Text>
-          <Text style={[styles.rowValue, { color: palette.textPrimary }]}>Isrg Rajan</Text>
-          <View style={[styles.divider, { backgroundColor: palette.separator }]} />
-          <Text style={[styles.rowLabel, { color: palette.textSecondary }]}>Hallmark</Text>
-          <Text style={[styles.rowValue, { color: palette.textPrimary }]}>Ratio Juris</Text>
-          <View style={[styles.divider, { backgroundColor: palette.separator }]} />
-          <Text style={[styles.note, { color: palette.textSecondary }]}>
-            The animated hallmark above belongs to the developer. It is not the Docsy app icon and
-            is not affiliated with this application.
+          <Text style={[styles.rowLabel, { color: palette.textSecondary }]}>Developer</Text>
+          <Text style={[styles.rowValue, { color: palette.textPrimary }]}>
+            Isrg Rajan · Ratio Juris
           </Text>
         </View>
 
