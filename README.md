@@ -7,6 +7,12 @@
 - **Latest APK & Release Notes:** [https://ratiojuris.github.io/Docsy/](https://ratiojuris.github.io/Docsy/)
 - **All GitHub Releases:** [https://github.com/RatioJuris/Docsy/releases](https://github.com/RatioJuris/Docsy/releases)
 
+## Screenshots
+
+| Library | Document Reader | About & Updates |
+| --- | --- | --- |
+| ![Docsy Library](docs/screenshots/library.png) | ![Docsy Reader](docs/screenshots/reader.png) | ![Docsy About](docs/screenshots/about.png) |
+
 ## What You Can Open
 
 - **PDFs & Images:** `.pdf`, `.png`, `.jpg`, `.jpeg`, `.webp`, `.svg` with pinch-to-zoom and page navigation.
