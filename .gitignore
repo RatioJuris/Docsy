@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+
+# Expo
+.expo/
+dist/
+web-build/
+expo-env.d.ts
+
+# Android build & Gradle caches
+android/.gradle/
+android/.local-m2/
+android/build/
+android/app/build/
+android/app/.cxx/
+android/local.properties
+*.apk
+*.aab
+*.ap_
+
+# Keystores (keep debug.keystore so CI & local debug release builds work out of the box)
+*.jks
+*.keystore
+!android/app/debug.keystore
+
+# Logs & OS
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+.DS_Store
+Thumbs.db

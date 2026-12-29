@@ -1,0 +1,66 @@
+{
+  "expo": {
+    "name": "Docsy",
+    "slug": "docsy",
+    "version": "1.0.0",
+    "orientation": "default",
+    "icon": "./assets/icon.png",
+    "scheme": "docsy",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "android": {
+      "package": "com.docsy.reader",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#007AFF"
+      },
+      "intentFilters": [
+        {
+          "action": "VIEW",
+          "category": ["DEFAULT", "BROWSABLE"],
+          "data": [
+            { "scheme": "file", "mimeType": "*/*" },
+            { "scheme": "content", "mimeType": "*/*" },
+            { "scheme": "file", "mimeType": "application/pdf" },
+            { "scheme": "content", "mimeType": "application/pdf" },
+            { "scheme": "file", "mimeType": "text/*" },
+            { "scheme": "content", "mimeType": "text/*" },
+            { "scheme": "file", "mimeType": "image/*" },
+            { "scheme": "content", "mimeType": "image/*" },
+            { "scheme": "file", "mimeType": "application/zip" },
+            { "scheme": "content", "mimeType": "application/zip" },
+            { "scheme": "file", "mimeType": "application/vnd.openxmlformats-officedocument.*" },
+            { "scheme": "content", "mimeType": "application/vnd.openxmlformats-officedocument.*" },
+            { "scheme": "file", "mimeType": "application/msword" },
+            { "scheme": "content", "mimeType": "application/msword" },
+            { "scheme": "file", "mimeType": "application/vnd.ms-excel" },
+            { "scheme": "content", "mimeType": "application/vnd.ms-excel" },
+            { "scheme": "file", "mimeType": "application/vnd.ms-powerpoint" },
+            { "scheme": "content", "mimeType": "application/vnd.ms-powerpoint" },
+            { "scheme": "file", "mimeType": "application/epub+zip" },
+            { "scheme": "content", "mimeType": "application/epub+zip" },
+            { "scheme": "file", "mimeType": "application/rtf" },
+            { "scheme": "content", "mimeType": "application/rtf" }
+          ]
+        },
+        {
+          "action": "SEND",
+          "category": ["DEFAULT"],
+          "data": [{ "mimeType": "*/*" }]
+        }
+      ]
+    },
+    "plugins": [
+      [
+        "expo-router",
+        {
+          "root": "./src/app"
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}
