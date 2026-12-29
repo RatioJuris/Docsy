@@ -108,7 +108,7 @@ export default function AboutScreen() {
                 GitHub Auto-Update
               </Text>
               <Text style={[styles.note, { color: palette.textSecondary }]}>
-                {updateStatus ?? 'Checks docs/latest.json from RatioJuris/Docsy'}
+                {updateStatus ?? 'Checks ratiojuris.github.io/Docsy/latest.json'}
               </Text>
             </View>
             <Pressable

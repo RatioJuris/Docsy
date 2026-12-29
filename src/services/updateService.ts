@@ -18,8 +18,10 @@ export interface UpdateCheckResult {
   latest: ReleaseManifest;
 }
 
-const UPDATE_MANIFEST_URL =
-  'https://raw.githubusercontent.com/RatioJuris/Docsy/main/docs/latest.json';
+const UPDATE_MANIFEST_URLS = [
+  'https://ratiojuris.github.io/Docsy/latest.json',
+  'https://raw.githubusercontent.com/RatioJuris/Docsy/main/docs/latest.json',
+];
 
 export const CURRENT_VERSION = Constants.expoConfig?.version ?? '1.0.0';
 export const CURRENT_VERSION_CODE = Constants.expoConfig?.android?.versionCode ?? 1;
@@ -38,14 +40,28 @@ function compareSemver(a: string, b: string): number {
 }
 
 export async function checkForUpdate(): Promise<UpdateCheckResult> {
-  const res = await fetch(`${UPDATE_MANIFEST_URL}?t=${Date.now()}`, {
-    headers: { 'Cache-Control': 'no-cache' },
-  });
-  if (!res.ok) {
-    throw new Error(`Update check failed (${res.status}).`);
+  let latest: ReleaseManifest | null = null;
+  let lastError: Error | null = null;
+
+  for (const baseUrl of UPDATE_MANIFEST_URLS) {
+    try {
+      const res = await fetch(`${baseUrl}?t=${Date.now()}`, {
+        headers: { 'Cache-Control': 'no-cache' },
+      });
+      if (!res.ok) {
+        lastError = new Error(`Update check failed (${res.status}).`);
+        continue;
+      }
+      latest = (await res.json()) as ReleaseManifest;
+      break;
+    } catch (err) {
+      lastError = err instanceof Error ? err : new Error('Network error');
+    }
   }
 
-  const latest = (await res.json()) as ReleaseManifest;
+  if (!latest) {
+    throw lastError ?? new Error('Unable to fetch update manifest.');
+  }
   const hasNewerCode =
     typeof latest.versionCode === 'number' && latest.versionCode > CURRENT_VERSION_CODE;
   const hasNewerSemver =
