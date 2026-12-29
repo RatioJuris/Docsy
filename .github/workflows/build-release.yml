@@ -7,9 +7,6 @@ on:
     paths-ignore:
       - 'docs/**'
       - 'README.md'
-  push:
-    tags:
-      - 'v*'
   workflow_dispatch:
     inputs:
       release_notes:
