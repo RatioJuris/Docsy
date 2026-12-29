@@ -19,6 +19,7 @@ import { DocsyFile, EncodingType, FileInspectorStats } from '@/types/file';
 
 export interface TextCodeReaderHandle {
   jumpToMatch: (index: number) => void;
+  getLoadedText: () => string;
 }
 
 interface TextCodeReaderProps {
@@ -291,7 +292,14 @@ export const TextCodeReader = React.forwardRef<TextCodeReaderHandle, TextCodeRea
       [matches]
     );
 
-    useImperativeHandle(ref, () => ({ jumpToMatch }), [jumpToMatch]);
+    useImperativeHandle(
+      ref,
+      () => ({
+        jumpToMatch,
+        getLoadedText: () => lines.join('\n'),
+      }),
+      [jumpToMatch, lines]
+    );
 
     const activeMatch =
       activeMatchIndex >= 0 && activeMatchIndex < matches.length

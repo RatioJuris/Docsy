@@ -65,10 +65,12 @@ export async function printFile(
     return;
   }
 
-  if (kind === 'zip') {
+  if (kind === 'zip' || kind === 'video') {
     Alert.alert(
       'Print Unavailable',
-      'Printing is not supported for ZIP archives. Open a file inside the archive to print it.'
+      kind === 'video'
+        ? 'Printing is not supported for video files.'
+        : 'Printing is not supported for ZIP archives. Open a file inside the archive to print it.'
     );
     return;
   }

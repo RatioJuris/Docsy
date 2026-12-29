@@ -1,5 +1,6 @@
 import BottomSheet from '@gorhom/bottom-sheet';
 import { BlurView } from 'expo-blur';
+import * as Clipboard from 'expo-clipboard';
 import * as Haptics from 'expo-haptics';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import React, { useCallback, useMemo, useRef, useState } from 'react';
@@ -15,6 +16,7 @@ import { ImageReader } from '@/components/readers/ImageReader';
 import { OfficeWebReader, OfficeWebReaderHandle } from '@/components/readers/OfficeWebReader';
 import { PdfReader } from '@/components/readers/PdfReader';
 import { TextCodeReader, TextCodeReaderHandle } from '@/components/readers/TextCodeReader';
+import { VideoReader } from '@/components/readers/VideoReader';
 import { ZipArchiveReader } from '@/components/readers/ZipArchiveReader';
 import { FileInspectorSheet } from '@/components/sheets/FileInspectorSheet';
 import { ReadingPreferencesSheet } from '@/components/sheets/ReadingPreferencesSheet';
@@ -50,6 +52,16 @@ export default function UnifiedReaderScreen() {
   const [matchTotal, setMatchTotal] = useState(0);
   const [activeMatchIndex, setActiveMatchIndex] = useState(-1);
   const [inspectorStats, setInspectorStats] = useState<Partial<FileInspectorStats>>({});
+  const [copiedText, setCopiedText] = useState(false);
+
+  const handleCopyText = async () => {
+    const content = textReaderRef.current?.getLoadedText();
+    if (!content) return;
+    await Clipboard.setStringAsync(content);
+    Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
+    setCopiedText(true);
+    setTimeout(() => setCopiedText(false), 1800);
+  };
 
   const effectiveKind: ReaderKind = useMemo(() => {
     if (params.kind) return params.kind;
@@ -284,6 +296,8 @@ export default function UnifiedReaderScreen() {
           <ImageReader file={file} isSvg={effectiveKind === 'svg'} />
         )}
 
+        {effectiveKind === 'video' && <VideoReader file={file} />}
+
         {effectiveKind === 'zip' && (
           <ZipArchiveReader
             file={file}
@@ -316,12 +330,28 @@ export default function UnifiedReaderScreen() {
           <AppIcon sfSymbol="square.and.arrow.up" size={20} color={palette.accent} />
         </Pressable>
 
-        <Pressable
-          onPress={() => printFile(file, effectiveKind, palette, preferences.fontSize)}
-          style={({ pressed }) => [styles.bottomAction, { opacity: pressed ? 0.5 : 1 }]}
-        >
-          <AppIcon sfSymbol="printer" ionicon="print-outline" size={20} color={palette.accent} />
-        </Pressable>
+        {effectiveKind !== 'zip' && effectiveKind !== 'video' && (
+          <Pressable
+            onPress={() => printFile(file, effectiveKind, palette, preferences.fontSize)}
+            style={({ pressed }) => [styles.bottomAction, { opacity: pressed ? 0.5 : 1 }]}
+          >
+            <AppIcon sfSymbol="printer" ionicon="print-outline" size={20} color={palette.accent} />
+          </Pressable>
+        )}
+
+        {showTextMode && (
+          <Pressable
+            onPress={handleCopyText}
+            style={({ pressed }) => [styles.bottomAction, { opacity: pressed ? 0.5 : 1 }]}
+          >
+            <AppIcon
+              sfSymbol={copiedText ? 'checkmark' : 'doc.on.doc'}
+              ionicon={copiedText ? 'checkmark-outline' : 'copy-outline'}
+              size={20}
+              color={palette.accent}
+            />
+          </Pressable>
+        )}
 
         {isMarkdown ? (
           <Pressable

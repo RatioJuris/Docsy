@@ -50,6 +50,9 @@ function wrapDocumentHtml(
       font-size: ${fontSize}px;
       line-height: 1.62;
       -webkit-font-smoothing: antialiased;
+      -webkit-user-select: text;
+      user-select: text;
+      -webkit-touch-callout: default;
     }
     .doc-container {
       padding: 18px 18px 64px 18px;

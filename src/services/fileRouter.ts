@@ -45,6 +45,16 @@ async function sniffMagicKind(uri: string): Promise<ReaderKind | null> {
     ) {
       return 'image'; // WEBP
     }
+    if (header.length >= 8 &&
+      header[4] === 0x66 && header[5] === 0x74 && header[6] === 0x79 && header[7] === 0x70
+    ) {
+      return 'video'; // MP4 / MOV / M4V (ftyp)
+    }
+    if (header.length >= 4 &&
+      header[0] === 0x1a && header[1] === 0x45 && header[2] === 0xdf && header[3] === 0xa3
+    ) {
+      return 'video'; // WebM / Matroska (EBML)
+    }
   } catch {
     // Ignore header sniff errors and continue to standard text/binary inspection
   }

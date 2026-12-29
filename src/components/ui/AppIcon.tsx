@@ -49,6 +49,9 @@ const SF_TO_IONICON: Record<string, keyof typeof Ionicons.glyphMap> = {
   'sun.max.fill': 'sunny',
   'moon.fill': 'moon',
   'arrow.up.left.and.arrow.down.right': 'expand-outline',
+  film: 'videocam',
+  'play.rectangle': 'videocam-outline',
+  'doc.on.doc': 'copy-outline',
 };
 
 export function AppIcon({

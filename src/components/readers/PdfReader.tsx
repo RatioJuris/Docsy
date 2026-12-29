@@ -1,16 +1,27 @@
 import { BlurView } from 'expo-blur';
+import * as Clipboard from 'expo-clipboard';
+import * as Haptics from 'expo-haptics';
 import React, { useRef, useState } from 'react';
 import {
   ActivityIndicator,
+  Alert,
   FlatList,
+  Modal,
+  NativeModules,
   Pressable,
+  ScrollView,
   StyleSheet,
   Text,
   View,
 } from 'react-native';
 import Pdf from 'react-native-pdf';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useDocsy } from '@/store/DocsyContext';
 import { DocsyFile, FileInspectorStats } from '@/types/file';
+
+const pdfTextBridge = NativeModules.DocsyPdfText as
+  | { extractPageText: (uri: string, page: number) => Promise<string> }
+  | undefined;
 
 interface PdfReaderProps {
   file: DocsyFile;
@@ -19,11 +30,42 @@ interface PdfReaderProps {
 
 export function PdfReader({ file, onStatsUpdated }: PdfReaderProps) {
   const { palette } = useDocsy();
+  const insets = useSafeAreaInsets();
   const pdfRef = useRef<Pdf>(null);
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(0);
   const [showThumbnails, setShowThumbnails] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [textModalVisible, setTextModalVisible] = useState(false);
+  const [extractingText, setExtractingText] = useState(false);
+  const [extractedText, setExtractedText] = useState('');
+  const [copiedPage, setCopiedPage] = useState(false);
+
+  const handleOpenSelectText = async () => {
+    if (typeof pdfTextBridge?.extractPageText !== 'function') {
+      Alert.alert('Text Extraction Unavailable', 'This build does not support PDF text extraction.');
+      return;
+    }
+    setTextModalVisible(true);
+    setExtractingText(true);
+    setCopiedPage(false);
+    try {
+      const txt = await pdfTextBridge.extractPageText(file.uri, currentPage);
+      setExtractedText(txt || 'No selectable text found on this page (it may be a scanned image).');
+    } catch (err) {
+      setExtractedText(err instanceof Error ? err.message : 'Unable to extract text from this page.');
+    } finally {
+      setExtractingText(false);
+    }
+  };
+
+  const handleCopyPage = async () => {
+    if (!extractedText) return;
+    await Clipboard.setStringAsync(extractedText);
+    Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
+    setCopiedPage(true);
+    setTimeout(() => setCopiedPage(false), 1800);
+  };
 
   if (error) {
     return (
@@ -79,17 +121,26 @@ export function PdfReader({ file, onStatsUpdated }: PdfReaderProps) {
           <Text style={[styles.pagePillText, { color: palette.textSecondary }]}>
             Page {currentPage} of {totalPages}
           </Text>
-          {totalPages > 1 && (
+          <View style={styles.pageBarActions}>
             <Pressable
-              onPress={() => setShowThumbnails((v) => !v)}
+              onPress={handleOpenSelectText}
               hitSlop={8}
               style={[styles.jumpBtn, { backgroundColor: palette.tintPill }]}
             >
-              <Text style={[styles.jumpBtnText, { color: palette.accent }]}>
-                {showThumbnails ? 'Hide Pages' : 'Jump to Page'}
-              </Text>
+              <Text style={[styles.jumpBtnText, { color: palette.accent }]}>Select Text</Text>
             </Pressable>
-          )}
+            {totalPages > 1 && (
+              <Pressable
+                onPress={() => setShowThumbnails((v) => !v)}
+                hitSlop={8}
+                style={[styles.jumpBtn, { backgroundColor: palette.tintPill }]}
+              >
+                <Text style={[styles.jumpBtnText, { color: palette.accent }]}>
+                  {showThumbnails ? 'Hide Pages' : 'Jump to Page'}
+                </Text>
+              </Pressable>
+            )}
+          </View>
         </View>
       )}
 
@@ -148,6 +199,44 @@ export function PdfReader({ file, onStatsUpdated }: PdfReaderProps) {
           />
         </BlurView>
       )}
+      {/* Selectable PDF Page Text Modal */}
+      <Modal
+        visible={textModalVisible}
+        animationType="slide"
+        onRequestClose={() => setTextModalVisible(false)}
+      >
+        <View
+          style={[
+            styles.modalRoot,
+            { backgroundColor: palette.background, paddingTop: insets.top, paddingBottom: insets.bottom },
+          ]}
+        >
+          <View style={[styles.modalHeader, { borderBottomColor: palette.separator }]}>
+            <Pressable onPress={() => setTextModalVisible(false)} hitSlop={10}>
+              <Text style={[styles.modalAction, { color: palette.accent }]}>Close</Text>
+            </Pressable>
+            <Text style={[styles.modalTitle, { color: palette.textPrimary }]}>
+              Page {currentPage} Text
+            </Text>
+            <Pressable onPress={handleCopyPage} disabled={extractingText} hitSlop={10}>
+              <Text style={[styles.modalAction, { color: palette.accent }]}>
+                {copiedPage ? 'Copied!' : 'Copy Page'}
+              </Text>
+            </Pressable>
+          </View>
+          {extractingText ? (
+            <View style={styles.center}>
+              <ActivityIndicator size="large" color={palette.accent} />
+            </View>
+          ) : (
+            <ScrollView contentContainerStyle={styles.modalBody}>
+              <Text selectable style={[styles.extractedText, { color: palette.textPrimary }]}>
+                {extractedText}
+              </Text>
+            </ScrollView>
+          )}
+        </View>
+      </Modal>
     </View>
   );
 }
@@ -200,6 +289,37 @@ const styles = StyleSheet.create({
   jumpBtnText: {
     fontSize: 12,
     fontWeight: '600',
+  },
+  pageBarActions: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+  },
+  modalRoot: {
+    flex: 1,
+  },
+  modalHeader: {
+    height: 48,
+    paddingHorizontal: 16,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    borderBottomWidth: StyleSheet.hairlineWidth,
+  },
+  modalTitle: {
+    fontSize: 16,
+    fontWeight: '600',
+  },
+  modalAction: {
+    fontSize: 15,
+    fontWeight: '600',
+  },
+  modalBody: {
+    padding: 18,
+  },
+  extractedText: {
+    fontSize: 15,
+    lineHeight: 23,
   },
   thumbBar: {
     borderTopWidth: StyleSheet.hairlineWidth,

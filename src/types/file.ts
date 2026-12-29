@@ -6,12 +6,14 @@ export type FilterCategory =
   | 'docs'
   | 'sheets'
   | 'text'
+  | 'videos'
   | 'archives';
 
 export type ReaderKind =
   | 'pdf'
   | 'image'
   | 'svg'
+  | 'video'
   | 'office'
   | 'markdown'
   | 'text'

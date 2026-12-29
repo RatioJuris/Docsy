@@ -7,7 +7,7 @@ import com.facebook.react.uimanager.ViewManager
 
 class PrintPackage : ReactPackage {
     override fun createNativeModules(reactContext: ReactApplicationContext): List<NativeModule> =
-        listOf(PrintModule(reactContext))
+        listOf(PrintModule(reactContext), PdfTextModule(reactContext))
 
     override fun createViewManagers(reactContext: ReactApplicationContext): List<ViewManager<*, *>> =
         emptyList()

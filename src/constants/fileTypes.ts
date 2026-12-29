@@ -217,6 +217,63 @@ export const EXTENSION_DESCRIPTORS: Record<string, FileTypeDescriptor> = {
     ionicon: 'archive',
     tint: '#8E8E93',
   },
+  // Video
+  mp4: {
+    kind: 'video',
+    category: 'videos',
+    label: 'MP4 Video',
+    sfSymbol: 'film',
+    ionicon: 'videocam',
+    tint: '#FF2D55',
+  },
+  mov: {
+    kind: 'video',
+    category: 'videos',
+    label: 'QuickTime Video',
+    sfSymbol: 'film',
+    ionicon: 'videocam',
+    tint: '#FF2D55',
+  },
+  m4v: {
+    kind: 'video',
+    category: 'videos',
+    label: 'M4V Video',
+    sfSymbol: 'film',
+    ionicon: 'videocam',
+    tint: '#FF2D55',
+  },
+  webm: {
+    kind: 'video',
+    category: 'videos',
+    label: 'WebM Video',
+    sfSymbol: 'film',
+    ionicon: 'videocam',
+    tint: '#FF2D55',
+  },
+  mkv: {
+    kind: 'video',
+    category: 'videos',
+    label: 'Matroska Video',
+    sfSymbol: 'film',
+    ionicon: 'videocam',
+    tint: '#FF2D55',
+  },
+  avi: {
+    kind: 'video',
+    category: 'videos',
+    label: 'AVI Video',
+    sfSymbol: 'film',
+    ionicon: 'videocam',
+    tint: '#FF2D55',
+  },
+  '3gp': {
+    kind: 'video',
+    category: 'videos',
+    label: '3GP Video',
+    sfSymbol: 'film',
+    ionicon: 'videocam',
+    tint: '#FF2D55',
+  },
 };
 
 export const FILTER_PILLS: { key: FilterCategory; label: string; sfSymbol: string }[] = [
@@ -225,6 +282,7 @@ export const FILTER_PILLS: { key: FilterCategory; label: string; sfSymbol: strin
   { key: 'docs', label: 'Docs', sfSymbol: 'doc.text' },
   { key: 'sheets', label: 'Sheets', sfSymbol: 'tablecells' },
   { key: 'text', label: 'Text & Code', sfSymbol: 'chevron.left.forwardslash.chevron.right' },
+  { key: 'videos', label: 'Videos', sfSymbol: 'play.rectangle' },
   { key: 'archives', label: 'Archives', sfSymbol: 'doc.zipper' },
 ];
 
