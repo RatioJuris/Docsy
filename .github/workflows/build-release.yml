@@ -62,6 +62,10 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-gradle-
 
+      - name: Ensure Android NDK 26.1.10909125
+        run: |
+          yes | "${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager" "ndk;26.1.10909125" || true
+
       - name: Build Android Release APK
         run: |
           cd android
