@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Contact &amp; Support — Docsy</title>
+  <title>Support &amp; Issues — Docsy</title>
   <style>
     :root {
       --bg: #f5f5f7;
@@ -45,28 +45,41 @@
     p, li { font-size: 15px; line-height: 1.6; }
     .muted { color: var(--muted); font-size: 14px; margin-bottom: 20px; }
     a { color: var(--accent); text-decoration: none; }
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 600;
+      font-size: 15px;
+      padding: 12px 18px;
+      border-radius: 12px;
+      margin: 8px 10px 8px 0;
+    }
     .nav { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 14px; display: flex; gap: 16px; flex-wrap: wrap; }
   </style>
 </head>
 <body>
   <main class="wrap">
     <article class="card">
-      <h1>Contact &amp; Support</h1>
-      <p class="muted">Maintained by RatioJuris (Isrg Rajan)</p>
+      <h1>Support &amp; Issues</h1>
+      <p class="muted">Report bugs, request features, or ask questions via GitHub Issues.</p>
 
-      <h2>Bug Reports &amp; Feature Requests</h2>
-      <p>For help, bug reports, or feature requests, please open an issue on GitHub:</p>
-      <p><a href="https://github.com/RatioJuris/Docsy/issues">https://github.com/RatioJuris/Docsy/issues</a></p>
+      <h2>Raise an Issue</h2>
+      <p>If you encounter a problem opening a file, a display issue, or have a feature suggestion, please open a ticket on GitHub Issues:</p>
+      <p>
+        <a class="btn" href="https://github.com/RatioJuris/Docsy/issues/new">Raise an Issue</a>
+        <a href="https://github.com/RatioJuris/Docsy/issues">Browse Open Issues</a>
+      </p>
 
-      <h2>Developer Contact</h2>
+      <h2>What to Include</h2>
       <ul>
-        <li><strong>Maintainer:</strong> RatioJuris (Isrg Rajan)</li>
-        <li><strong>GitHub:</strong> <a href="https://github.com/RatioJuris">https://github.com/RatioJuris</a></li>
-        <li><strong>Email:</strong> <a href="mailto:17787860+RatioJuris@users.noreply.github.com">17787860+RatioJuris@users.noreply.github.com</a></li>
+        <li>Your Android version and Docsy app version (shown on the About tab).</li>
+        <li>The file extension or format involved (if file-specific).</li>
+        <li>Steps to reproduce the issue.</li>
       </ul>
 
       <h2>Security Reports</h2>
-      <p>Please do not post security vulnerabilities publicly. See our <a href="./security.html">Security Policy</a> for private reporting instructions.</p>
+      <p>Please do not post security vulnerabilities in public issues. See our <a href="./security.html">Security Policy</a> for private reporting instructions.</p>
 
       <nav class="nav">
         <a href="./index.html">Home</a>
