@@ -4,6 +4,6 @@
   "tag": "v1.0.0",
   "apkUrl": "https://github.com/RatioJuris/Docsy/releases/download/v1.0.0/Docsy-v1.0.0.apk",
   "releaseUrl": "https://github.com/RatioJuris/Docsy/releases/tag/v1.0.0",
-  "publishedAt": "2026-12-29T00:00:00Z",
-  "notes": "Initial release with external file intent handling, non-overlapping reader UI, and native PDF/text printing."
+  "publishedAt": "2026-12-29T10:51:49.324Z",
+  "notes": "Docsy v1.0.0 release"
 }
